@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061827">
+<title>PACIFIC | Official Family Website</title>
+<style>
+:root{--bg:#04121e;--panel:#0a2233;--panel2:#0d2b40;--cyan:#36c5e9;--cyan2:#8be8f5;--text:#eefaff;--muted:#9bb8c7;--line:rgba(139,232,245,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;line-height:1.6}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 80% 5%,rgba(25,147,190,.18),transparent 35%),radial-gradient(ellipse at 10% 45%,rgba(17,103,145,.12),transparent 40%),linear-gradient(180deg,#061827,#03101a 75%)}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+.notice{background:#071e2d;border-bottom:1px solid var(--line);text-align:center;padding:8px 12px;color:#b8d2de;font-size:12px;letter-spacing:.08em}
+.notice strong{color:var(--cyan2)}
+.ticker{display:flex;align-items:center;gap:16px;overflow:hidden;background:#0a2638;border-bottom:1px solid var(--line);height:43px}
+.ticker-label{flex:none;background:var(--cyan);color:#03202b;font-weight:900;font-size:11px;letter-spacing:.12em;padding:12px 16px}
+.ticker-track{display:flex;gap:56px;white-space:nowrap;min-width:max-content;animation:scroll 32s linear infinite;font-size:13px;color:#d5edf5}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+header{position:sticky;top:0;z-index:10;background:rgba(4,18,30,.86);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.18em;font-size:20px}
+.logo{width:38px;height:38px;border:1px solid rgba(54,197,233,.65);border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-size:21px;background:linear-gradient(145deg,#10374b,#061927)}
+nav{display:flex;gap:25px;color:#c0d8e2;font-size:13px}nav a:hover{color:var(--cyan2)}
+.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:9px;padding:8px 11px}
+.hero{min-height:600px;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:90px 0 80px}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,15,25,.35),#04121e 98%),url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2000&q=85') center/cover;opacity:.48;z-index:-1}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(139,232,245,.28);background:rgba(5,30,45,.65);border-radius:99px;padding:8px 14px;color:var(--cyan2);font-size:11px;font-weight:800;letter-spacing:.16em}
+.pulse{width:7px;height:7px;background:#55e6b1;border-radius:50%;box-shadow:0 0 12px #55e6b1}
+h1{font-size:clamp(56px,11vw,112px);line-height:.98;letter-spacing:.12em;margin:25px 0 12px;font-weight:950;text-shadow:0 8px 40px #00101b}
+.hero-sub{color:#c4e2ec;letter-spacing:.28em;font-size:clamp(11px,2vw,15px);font-weight:700}
+.hero-copy{max-width:590px;margin:25px auto;color:#b0cbd7;font-size:15px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 21px;border-radius:10px;font-weight:800;font-size:13px;letter-spacing:.04em;border:1px solid var(--line);transition:.2s}
+.btn.primary{background:var(--cyan);color:#03202b;border-color:var(--cyan)}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.countdown{margin:55px auto 0;max-width:590px}
+.countdown-title{font-size:11px;color:var(--cyan2);letter-spacing:.2em;font-weight:900;margin-bottom:14px}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.timebox{background:rgba(4,24,38,.78);border:1px solid rgba(139,232,245,.22);border-radius:13px;padding:15px 8px}
+.timebox b{display:block;font-size:clamp(25px,5vw,38px);line-height:1.2;font-variant-numeric:tabular-nums}
+.timebox span{font-size:10px;color:var(--muted);letter-spacing:.14em}
+section{padding:78px 0;scroll-margin-top:80px}
+.section-kicker{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:.2em}
+.section-title{font-size:clamp(27px,5vw,42px);margin:8px 0 12px;line-height:1.15}
+.section-desc{color:var(--muted);max-width:650px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:30px}
+.card{background:linear-gradient(145deg,rgba(13,43,64,.9),rgba(7,27,42,.95));border:1px solid var(--line);border-radius:17px;padding:25px}
+.card h3{margin:0 0 10px;font-size:17px}.card p{margin:0;color:#b2cad5;font-size:14px}
+.history-mark{font-size:28px;color:var(--cyan);margin-bottom:12px}
+.timeline{border-left:2px solid rgba(54,197,233,.4);padding-left:22px;margin-top:25px}
+.timeline .card{position:relative}.timeline .card:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--cyan);left:-29px;top:29px;box-shadow:0 0 15px var(--cyan)}
+.people{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:30px}
+.person{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.person .role{color:var(--cyan2);font-size:10px;font-weight:900;letter-spacing:.18em}
+.person .id{font-size:clamp(23px,4vw,32px);font-weight:900;letter-spacing:.04em;margin-top:8px;font-variant-numeric:tabular-nums}
+.rule-list{display:grid;gap:11px;margin-top:28px}
+.rule{display:flex;gap:13px;align-items:flex-start;background:rgba(10,34,51,.78);border:1px solid var(--line);border-radius:12px;padding:15px 17px;color:#d7eaf1;font-size:14px}
+.rule-num{flex:none;width:25px;height:25px;display:grid;place-items:center;background:rgba(54,197,233,.13);color:var(--cyan2);border-radius:7px;font-size:12px;font-weight:900}
+.warning{margin-top:20px;border:1px solid rgba(255,178,95,.35);background:rgba(89,54,20,.18);border-radius:13px;padding:18px;color:#f3d7b6;font-size:14px}
+.announcement{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.announcement .card{border-top:2px solid var(--cyan)}
+.tag{display:inline-block;color:var(--cyan2);font-size:10px;font-weight:900;letter-spacing:.16em;margin-bottom:12px}
+.legal{background:#071e2d;border:1px solid var(--line);border-radius:15px;padding:22px;display:flex;gap:15px;align-items:flex-start}
+.legal-icon{font-size:23px;color:var(--cyan)}
+.legal p{margin:4px 0 0;color:#b5ccd6;font-size:13px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:#86a5b4;font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:700px){nav{display:none;position:absolute;top:72px;left:0;right:0;padding:18px 4%;background:#061827;border-bottom:1px solid var(--line);flex-direction:column;gap:17px}nav.open{display:flex}.menu{display:block}.hero{min-height:570px}.grid,.people,.announcement{grid-template-columns:1fr}.card{padding:21px}section{padding:60px 0}.timer{gap:6px}.timebox{padding:12px 4px}.timebox span{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="notice"><strong>BİLGİLENDİRME:</strong> Bu site WePlay'ın resmî sitesi değildir; oyundaki PACIFIC ailesine ait bağımsız bir topluluk sitesidir.</div>
+<div class="ticker" aria-label="Aile duyuruları">
+  <div class="ticker-label">DUYURULAR</div>
+  <div class="ticker-track">
+    <span>● NYSTATE ailesi 7 Kasım 2026 tarihinde çalınmıştır.</span>
+    <span>● PACIFIC açıldıktan kısa süre sonra Premium Odada özel etkinlik yapılacaktır.</span>
+    <span>● NYSTATE ailesi 7 Kasım 2026 tarihinde çalınmıştır.</span>
+    <span>● PACIFIC açıldıktan kısa süre sonra Premium Odada özel etkinlik yapılacaktır.</span>
+  </div>
+</div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home"><span class="logo">〰</span><span>PACIFIC</span></a>
+    <nav id="navLinks"><a href="#home">Ana Sayfa</a><a href="#history">Aile Geçmişi</a><a href="#team">Yönetim</a><a href="#news">Duyurular</a><a href="#rules">Kurallar</a></nav>
+    <button class="menu" id="menuBtn" aria-label="Menüyü aç">☰</button>
+  </div>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="eyebrow"><span class="pulse"></span> 20 ARALIK 2026 · RESMÎ AÇILIŞ</div>
+    <h1>PACIFIC</h1>
+    <div class="hero-sub">UNITED BY THE OCEAN</div>
+    <p class="hero-copy">Yeni bir başlangıç. Ortak bir hedef. Güçlü bir aile. PACIFIC'in yeni dönemine hoş geldin.</p>
+    <div class="actions"><a class="btn primary" href="#history">Hikâyemizi Keşfet</a><a class="btn" href="#rules">Aile Kuralları</a></div>
+    <div class="countdown">
+      <div class="countdown-title">AÇILIŞA KALAN SÜRE</div>
+      <div class="timer">
+        <div class="timebox"><b id="days">00</b><span>GÜN</span></div>
+        <div class="timebox"><b id="hours">00</b><span>SAAT</span></div>
+        <div class="timebox"><b id="minutes">00</b><span>DAKİKA</span></div>
+        <div class="timebox"><b id="seconds">00</b><span>SANİYE</span></div>
+      </div>
+      <div id="countdownMessage" style="color:#9bb8c7;font-size:12px;margin-top:12px">20 Aralık 2026 tarihinde görüşmek üzere.</div>
+    </div>
+  </div>
+</section>
+<section id="history">
+  <div class="wrap">
+    <div class="section-kicker">BİZİM HİKÂYEMİZ</div>
+    <h2 class="section-title">Her başlangıcın bir geçmişi vardır.</h2>
+    <p class="section-desc">PACIFIC, tecrübeden güç alan yeni bir başlangıcın adıdır.</p>
+    <div class="timeline">
+      <article class="card">
+        <div class="history-mark">◈</div>
+        <h3>Geçmişten gelen tecrübe</h3>
+        <p>Ailenin sahibi olan 11399161 ID numaralı kullanıcı, daha önce profesyonel bir şekilde aile yönetmiştir.</p>
+      </article>
+      <article class="card" style="margin-top:17px">
+        <div class="history-mark">〰</div>
+        <h3>NYSTATE dönemi</h3>
+        <p>Ancak aile ortağının yaptığı hata sonucunda, 3 seviyeye ulaşmış NYSTATE ailesi çalınmıştır. NYSTATE ailesi 7 Kasım 2026 tarihinde kaybedilmiştir.</p>
+      </article>
+      <article class="card" style="margin-top:17px">
+        <div class="history-mark">✦</div>
+        <h3>Yeni bir sayfa: PACIFIC</h3>
+        <p>Yaşananların ardından yeni bir başlangıç kararı alınmıştır. PACIFIC; birlik, güven ve güçlü bir topluluk hedefiyle kurulmaktadır.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="team">
+  <div class="wrap">
+    <div class="section-kicker">LİDERLİK</div>
+    <h2 class="section-title">Yönetim kadrosu</h2>
+    <p class="section-desc">PACIFIC ailesinin yönetim ekibi.</p>
+    <div class="people">
+      <div class="person"><div class="role">AİLE LİDERİ</div><div class="id">11399161</div></div>
+      <div class="person"><div class="role">AİLE YARDIMCISI</div><div class="id">969547633</div></div>
+    </div>
+  </div>
+</section>
+<section id="news">
+  <div class="wrap">
+    <div class="section-kicker">GÜNCEL</div>
+    <h2 class="section-title">PACIFIC duyuruları</h2>
+    <p class="section-desc">Aileyle ilgili önemli haberleri ve etkinlik bilgilerini buradan takip edebilirsin.</p>
+    <div class="announcement">
+      <article class="card"><div class="tag">GEÇMİŞ · 07.11.2026</div><h3>NYSTATE hakkında bilgilendirme</h3><p>NYSTATE ailesi 7 Kasım 2026 tarihinde çalınmıştır. Bu olay, PACIFIC'in kuruluş hikâyesinin önemli bir parçasıdır.</p></article>
+      <article class="card"><div class="tag">ETKİNLİK · AÇILIŞ SONRASI</div><h3>Premium Oda etkinliği</h3><p>PACIFIC ailesi açıldıktan kısa bir süre sonra Premium Odada özel bir etkinlik gerçekleştirilecektir. Ayrıntılar aile üyeleriyle paylaşılacaktır.</p></article>
+    </div>
+  </div>
+</section>
+<section id="rules">
+  <div class="wrap">
+    <div class="section-kicker">DÜZEN VE SAYGI</div>
+    <h2 class="section-title">Aile kuralları</h2>
+    <p class="section-desc">PACIFIC'te huzurlu ve saygılı bir ortam için tüm üyelerin kurallara uyması beklenir.</p>
+    <div class="rule-list">
+      <div class="rule"><span class="rule-num">01</span><span>Spam yapmak kesinlikle yasaktır.</span></div>
+      <div class="rule"><span class="rule-num">02</span><span>Aile grubuna izinsiz mesaj yazmak yasaktır.</span></div>
+      <div class="rule"><span class="rule-num">03</span><span>Aileye katılan her üye, katılımının ardından yardımcı lider tarafından aile grup sohbetine alınacaktır.</span></div>
+      <div class="rule"><span class="rule-num">04</span><span>Küfür ve hakaret kesinlikle yasaktır.</span></div>
+      <div class="rule"><span class="rule-num">05</span><span>Kavga çıkarmak veya aile içinde tartışmaya ve huzursuzluğa sebebiyet vermek yasaktır.</span></div>
+      <div class="rule"><span class="rule-num">06</span><span>Aile sohbetinde spam yapmak kesinlikle yasaktır.</span></div>
+    </div>
+    <div class="warning"><strong>YAPTIRIM:</strong> Kuralları ihlal ettiği tespit edilen üyeler hakkında aileden çıkarılma yaptırımı uygulanabilir.</div>
+  </div>
+</section>
+<section id="legal">
+  <div class="wrap">
+    <div class="legal"><div class="legal-icon">ⓘ</div><div><strong>Resmî bağlantı bilgilendirmesi</strong><p>Bu internet sitesi WePlay'ın resmî internet sitesi değildir. Yalnızca WePlay oyununda bulunan PACIFIC ailesine ait bağımsız bir tanıtım ve topluluk sitesidir. WePlay ile herhangi bir resmî bağlantısı veya ortaklığı bulunmamaktadır.</p></div></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap footer-inner"><span>© 2026 PACIFIC FAMILY · UNITED BY THE OCEAN</span><span>Bağımsız aile topluluğu sitesi</span></div></footer>
+<script>
+const target = new Date(2026, 11, 20, 0, 0, 0).getTime();
+const pad = n => String(n).padStart(2, "0");
+function updateCountdown(){
+  const now = Date.now(), diff = target - now;
+  if(diff <= 0){
+    ["days","hours","minutes","seconds"].forEach(id=>document.getElementById(id).textContent="00");
+    document.getElementById("countdownMessage").textContent = "PACIFIC açıldı. Yeni dönem başladı!";
+    document.querySelector(".countdown-title").textContent = "PACIFIC AÇILDI";
+    return;
+  }
+  const d=Math.floor(diff/86400000), h=Math.floor(diff%86400000/3600000), m=Math.floor(diff%3600000/60000), s=Math.floor(diff%60000/1000);
+  document.getElementById("days").textContent=pad(d);
+  document.getElementById("hours").textContent=pad(h);
+  document.getElementById("minutes").textContent=pad(m);
+  document.getElementById("seconds").textContent=pad(s);
+}
+updateCountdown(); setInterval(updateCountdown,1000);
+const menuBtn=document.getElementById("menuBtn"), nav=document.getElementById("navLinks");
+menuBtn.addEventListener("click",()=>nav.classList.toggle("open"));
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
+</script>
+</body>
+</html>
